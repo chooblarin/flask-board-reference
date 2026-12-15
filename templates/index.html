@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>掲示板</title>
+  </head>
+  <body>
+    <main>
+      <h1>掲示板</h1>
+
+      <h2>投稿一覧</h2>
+
+      {% for post in posts %}
+      <article>
+        <h3>{{ post.name }}</h3>
+        <p>{{ post.created_at }}</p>
+        <p>{{ post.body }}</p>
+      </article>
+      {% else %}
+      <p>まだ投稿はありません。</p>
+      {% endfor %}
+    </main>
+  </body>
+</html>

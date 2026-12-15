@@ -1,11 +1,16 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
+
+posts = [
+    {"id": 1, "name": "太郎", "body": "はじめまして", "created_at": "2026-12-09 13:00"},
+    {"id": 2, "name": "花子", "body": "はい、はじめまして", "created_at": "2026-12-09 13:05"},
+]
 
 
 @app.route("/")
 def index():
-    return "Hello, world!"
+    return render_template("index.html", posts=posts)
 
 
 if __name__ == "__main__":
