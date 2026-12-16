@@ -1,7 +1,7 @@
 [project]
 name = "flask-board-reference"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reference implementation of the Flask bulletin board for the Web Applications course"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
