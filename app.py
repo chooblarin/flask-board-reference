@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
 
 app = Flask(__name__)
 
@@ -11,6 +11,14 @@ posts = [
 @app.route("/")
 def index():
     return render_template("index.html", posts=posts)
+
+
+@app.route("/posts/<int:post_id>")
+def detail(post_id):
+    for post in posts:
+        if post["id"] == post_id:
+            return render_template("detail.html", post=post)
+    abort(404)
 
 
 if __name__ == "__main__":
