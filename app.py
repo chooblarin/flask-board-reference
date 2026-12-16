@@ -1,4 +1,6 @@
-from flask import Flask, abort, render_template
+from datetime import datetime
+
+from flask import Flask, abort, redirect, render_template, request
 
 app = Flask(__name__)
 
@@ -8,9 +10,29 @@ posts = [
 ]
 
 
-@app.route("/")
+@app.get("/")
 def index():
     return render_template("index.html", posts=posts)
+
+
+@app.post("/")
+def create_post():
+    name = request.form.get("name", "").strip()
+    body = request.form.get("body", "").strip()
+
+    new_id = len(posts) + 1
+    created_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    new_post = {
+        "id": new_id,
+        "name": name,
+        "body": body,
+        "created_at": created_at,
+    }
+
+    posts.append(new_post)
+
+    return redirect("/", code=303)
 
 
 @app.route("/posts/<int:post_id>")

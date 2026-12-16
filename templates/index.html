@@ -9,6 +9,18 @@
     <main>
       <h1>掲示板</h1>
 
+      <h2>新規投稿</h2>
+      <form method="post" action="/">
+        <div>
+          <label for="name">表示名</label>
+          <input id="name" name="name" type="text" />
+        </div>
+        <div>
+          <label for="body">本文</label>
+          <textarea id="body" name="body"></textarea>
+        </div>
+        <button type="submit">投稿する</button>
+      </form>
       <h2>投稿一覧</h2>
 
       {% for post in posts %}
