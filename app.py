@@ -12,13 +12,40 @@ posts = [
 
 @app.get("/")
 def index():
-    return render_template("index.html", posts=posts)
+    return render_template(
+        "index.html",
+        posts=posts,
+        name="",
+        body="",
+        errors={},
+    )
 
 
 @app.post("/")
 def create_post():
     name = request.form.get("name", "").strip()
     body = request.form.get("body", "").strip()
+
+    errors = {}
+    if not name:
+        errors["name"] = "表示名を入力してください。"
+    elif len(name) > 30:
+        errors["name"] = "表示名は30文字以内で入力してください。"
+
+    if not body:
+        errors["body"] = "本文を入力してください。"
+    elif len(body) > 500:
+        errors["body"] = "本文は500文字以内で入力してください。"
+
+    if errors:
+        html = render_template(
+            "index.html",
+            posts=posts,
+            name=name,
+            body=body,
+            errors=errors,
+        )
+        return html, 400
 
     new_id = len(posts) + 1
     created_at = datetime.now().strftime("%Y-%m-%d %H:%M")
