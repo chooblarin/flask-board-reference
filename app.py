@@ -62,7 +62,7 @@ def create_post():
     return redirect("/", code=303)
 
 
-@app.route("/posts/<int:post_id>")
+@app.get("/posts/<int:post_id>")
 def detail(post_id):
     for post in posts:
         if post["id"] == post_id:
