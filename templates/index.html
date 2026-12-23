@@ -17,14 +17,14 @@
         <label for="name">表示名</label>
         <input id="name" name="name" type="text" value="{{ name }}" />
         {% if errors.name %}
-        {{ errors.name }}
+        <p>{{ errors.name }}</p>
         {% endif %}
       </div>
       <div>
         <label for="body">本文</label>
         <textarea id="body" name="body">{{ body }}</textarea>
         {% if errors.body %}
-        {{ errors.body }}
+        <p>{{ errors.body }}</p>
         {% endif %}
       </div>
       <button type="submit">投稿する</button>
