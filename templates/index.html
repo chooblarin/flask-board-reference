@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
   <title>掲示板</title>
 </head>
 
@@ -17,14 +18,14 @@
         <label for="name">表示名</label>
         <input id="name" name="name" type="text" value="{{ name }}" />
         {% if errors.name %}
-        <p>{{ errors.name }}</p>
+        <p class="error">{{ errors.name }}</p>
         {% endif %}
       </div>
       <div>
         <label for="body">本文</label>
         <textarea id="body" name="body">{{ body }}</textarea>
         {% if errors.body %}
-        <p>{{ errors.body }}</p>
+        <p class="error">{{ errors.body }}</p>
         {% endif %}
       </div>
       <button type="submit">投稿する</button>
@@ -35,8 +36,8 @@
     {% for post in posts %}
     <article>
       <h3>{{ post.name }}</h3>
-      <p>{{ post.created_at }}</p>
-      <p>{{ post.body }}</p>
+      <p class="created-at">{{ post.created_at }}</p>
+      <p class="post-body">{{ post.body }}</p>
       <p><a href="/posts/{{ post.id }}">投稿を見る</a></p>
     </article>
     {% else %}

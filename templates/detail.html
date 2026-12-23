@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/static/styles.css" />
     <title>掲示板</title>
   </head>
   <body>
@@ -11,8 +12,8 @@
       <h1>投稿の詳細</h1>
       <article>
         <h2>{{ post.name }}</h2>
-        <p>{{ post.created_at }}</p>
-        <p>{{ post.body }}</p>
+        <p class="created-at">{{ post.created_at }}</p>
+        <p class="post-body">{{ post.body }}</p>
       </article>
     </main>
   </body>

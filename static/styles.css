@@ -1,0 +1,97 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0 0 1rem;
+}
+
+h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #bac7d5;
+  border-radius: 0.5rem;
+  background-color: white;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #62748a;
+  border-radius: 0.25rem;
+  background-color: white;
+  font: inherit;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+button {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  color: white;
+  background-color: #174b7c;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #123a61;
+}
+
+article {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #bac7d5;
+  border-radius: 0.5rem;
+  background-color: white;
+}
+
+article h3 {
+  margin: 0;
+}
+
+.created-at {
+  margin: 0.25rem 0 0;
+  color: #555962;
+  font-size: 0.75rem;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.post-body {
+  margin: 0.75rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
